@@ -2,12 +2,300 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prashil Tandel – Resume</title>
-<meta http-equiv="refresh" content="0; url=resume.pdf">
-<link rel="canonical" href="https://prashil40.github.io/resume.pdf">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prashil Tandel · Software Engineer</title>
+<meta name="description" content="Software engineer with 5+ years building production backends, APIs and AI features in Python, Node.js and React.">
+<meta property="og:title" content="Prashil Tandel · Software Engineer">
+<meta property="og:description" content="Software engineer with 5+ years building production backends, APIs and AI features in Python, Node.js and React.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prashil40.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Dark sidebar layout: fixed identity, nav and contact on the left; About, Experience, Skills,
+     Education scroll on the right. Stacks to one column on phones. Graphite ground, brass accent. */
+  :root {
+    --ink: #0f141b; --panel: #161d27; --line: #253142; --text: #c9d2de; --dim: #8a95a7; --bright: #f2f5f9;
+    --brass: #e2a956; --brass-wash: rgba(226, 169, 86, 0.10);
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body {
+    margin: 0; background: var(--ink); color: var(--text); font: 400 16px/1.65 var(--body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
+  ::selection { background: var(--brass); color: var(--ink); }
+
+  .wrap { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: 72px; }
+
+  aside {
+    position: sticky; top: 0; align-self: start; height: 100vh; max-height: 100dvh;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-block: 88px 56px;
+  }
+  .eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); margin: 0 0 18px; }
+  h1 { font: 700 clamp(44px, 5.4vw, 64px)/0.98 var(--display); letter-spacing: -0.02em; color: var(--bright); margin: 0; text-wrap: balance; }
+  .role { font: 500 19px/1.4 var(--display); color: var(--bright); margin: 14px 0 0; opacity: 0.92; }
+  .pitch { max-width: 34ch; color: var(--dim); margin: 16px 0 0; }
+
+  nav ol { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 2px; }
+  nav a {
+    display: inline-flex; align-items: center; gap: 14px; padding: 7px 0; text-decoration: none;
+    font: 500 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
+  }
+  nav a::before { content: ""; width: 28px; height: 1px; background: currentColor; transition: width .2s ease, background .2s ease; }
+  nav a:hover, nav a[aria-current="true"] { color: var(--bright); }
+  nav a:hover::before, nav a[aria-current="true"]::before { width: 60px; background: var(--brass); }
+
+  .contact { display: grid; gap: 10px; font-size: 15px; }
+  .contact .label { font: 500 11px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin: 0 0 4px; }
+  .crow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .crow a { color: var(--bright); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; overflow-wrap: anywhere; }
+  .crow a:hover { border-color: var(--brass); }
+  .copy {
+    font: 500 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim);
+    background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; cursor: pointer;
+  }
+  .copy:hover { color: var(--bright); border-color: var(--brass); }
+  .resume {
+    justify-self: start; margin-top: 8px; display: inline-flex; align-items: center; gap: 10px;
+    font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+    color: var(--ink); background: var(--brass); padding: 12px 16px; border-radius: 6px;
+  }
+  .resume:hover { background: var(--bright); }
+
+  main { padding-block: 88px 96px; min-width: 0; }
+  section { scroll-margin-top: 32px; }
+  section + section { margin-top: 96px; }
+  h2 { display: none; font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--bright); margin: 0 0 24px; }
+  #about p { margin: 0 0 16px; max-width: 64ch; }
+  .k { color: var(--bright); font-weight: 600; }
+  .t { color: var(--brass); font-weight: 500; }
+
+  .ledger { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .ledger li { padding: 18px 16px 0 0; display: grid; gap: 6px; align-content: start; }
+  .ledger b { font: 500 26px/1 var(--display); color: var(--bright); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .ledger span { font-size: 13px; line-height: 1.45; color: var(--dim); }
+
+  .job { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 20px; padding: 22px 16px; margin: 0 -16px; border-radius: 8px; transition: background .2s ease; }
+  .job + .job { margin-top: 12px; }
+  .job:hover { background: var(--panel); }
+  .when { font: 400 12px/1.9 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+  .job h3 { font: 500 19px/1.35 var(--display); color: var(--bright); margin: 0; text-wrap: balance; }
+  .job h3 .at { color: var(--dim); font-weight: 400; }
+  .job h3 .where { color: var(--dim); font: 400 14px var(--body); }
+  .note { margin: 6px 0 0; color: var(--dim); font-size: 14.5px; }
+  .points { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15px; line-height: 1.6; }
+  .points li { position: relative; padding-left: 18px; }
+  .points li::before { content: ""; position: absolute; left: 2px; top: 0.68em; width: 5px; height: 5px; background: var(--dim); transform: rotate(45deg); }
+  .tags { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font: 500 12px/1 var(--mono); color: var(--brass); background: var(--brass-wash); padding: 7px 10px; border-radius: 999px; }
+
+  dl { margin: 0; display: grid; }
+  .srow { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .srow:last-child { border-bottom: 1px solid var(--line); }
+  dt { font: 500 12px/1.8 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--bright); }
+  dd { margin: 0; font-size: 15px; }
+
+  .erow { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--line); }
+  .erow:last-child { border-bottom: 1px solid var(--line); }
+  .erow p { margin: 0; }
+  .deg { color: var(--bright); font-weight: 500; }
+  .sch { color: var(--dim); }
+  .erow > .sch { font: 400 12px/1.9 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  footer { margin-top: 96px; font: 400 12px/1.6 var(--mono); color: var(--dim); }
+
+  @media (min-width: 961px) and (max-height: 800px) {
+    aside { padding-block: 48px 32px; overflow-y: auto; }
+    .eyebrow { margin-bottom: 12px; }
+    nav ol { margin-top: 22px; }
+    .contact { gap: 8px; }
+  }
+  @media (max-width: 960px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    aside { position: static; height: auto; max-height: none; padding-block: 56px 8px; gap: 28px; }
+    nav { display: none; }
+    main { padding-block: 40px 64px; }
+    h2 { display: block; }
+    section + section { margin-top: 64px; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger li { padding-bottom: 18px; }
+    .job { margin: 0 -12px; padding: 22px 12px; }
+  }
+  @media (max-width: 560px) {
+    .job { grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 18px 0; }
+    .job:hover { background: transparent; }
+    .srow { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+</style>
 </head>
 <body>
-<p>Opening resume… If nothing happens, <a href="resume.pdf">open Prashil Tandel's resume (PDF)</a>.</p>
+<div class="wrap">
+  <aside>
+    <div>
+      <p class="eyebrow">Software Engineer · Jersey City, NJ</p>
+      <h1>Prashil Tandel</h1>
+      <p class="role">Full-stack · Distributed systems</p>
+      <p class="pitch">I build production backends, APIs and AI features in Python and Node.js, and the React interfaces on top of them.</p>
+      <nav aria-label="Sections">
+        <ol>
+          <li><a href="#about" aria-current="true">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="contact">
+      <p class="label">Contact</p>
+      <div class="crow">
+        <a href="mailto:prashil2601@gmail.com" id="email">prashil2601@gmail.com</a>
+        <button class="copy" type="button" id="copy-email" aria-label="Copy email address">Copy</button>
+      </div>
+      <div class="crow"><a href="tel:+12016680634">201-668-0634</a></div>
+      <div class="crow"><a href="https://www.linkedin.com/in/prashilsdenewyork" target="_blank" rel="noopener">linkedin.com/in/prashilsdenewyork</a></div>
+      <a class="resume" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+    </div>
+  </aside>
+
+  <main>
+    <section id="about" aria-label="About">
+      <h2>About</h2>
+      <p>Software engineer with 5+ years building reliable production backends and APIs across <span class="k">Python</span> (FastAPI, Django, Flask) and Node.js/Express, with React/Angular on the frontend. At Axle Automation, delivered an <span class="k">AI due-diligence agent that cut onboarding time 90%</span>, migrated a 500K+-row datastore to AlloyDB with zero downtime (<span class="k">~10x faster reads</span>), designed the client-facing API contracts, and decomposed a monolith into event-driven microservices on GCP.</p>
+      <ul class="ledger" aria-label="Selected results">
+        <li><b>90%</b><span>less onboarding time with Justin, an AI due-diligence agent</span></li>
+        <li><b>~10x</b><span>faster reads after moving 500K+ rows to AlloyDB</span></li>
+        <li><b>~$14K</b><span>a month saved on LLM spend</span></li>
+        <li><b>6</b><span>microservices split out of a monolith on Pub/Sub</span></li>
+      </ul>
+    </section>
+
+    <section id="experience" aria-label="Experience">
+      <h2>Experience</h2>
+      <article class="job">
+        <p class="when">Aug 2025 – Aug 2026</p>
+        <div class="body">
+          <h3>Software Engineer <span class="at">at</span> Axle Automation <span class="where">· New Jersey</span></h3>
+          <p class="note">Financial-crime investigation platform. Backend, platform and AI work.</p>
+          <ul class="points">
+          <li>Delivered <span class="k">Justin</span>, an AI enhanced-due-diligence agent in <span class="t">Python and FastAPI</span>, from schema to production, <span class="k">cutting onboarding time 90%</span>: an evidence pipeline across identity, beneficial ownership, adverse media and related parties, a graded flag system, and a policy engine producing auditable recommendations backed by an append-only decision history.</li>
+          <li>Migrated a 500K+-row transaction datastore from <span class="t">BigQuery</span> to <span class="t">AlloyDB</span> with zero downtime, <span class="k">cutting data-fetch latency ~10x</span> via a repository abstraction, <span class="t">Dagster</span> ETL dual-writes and per-org cutover behind a feature toggle.</li>
+          <li>Backed the cutover with <span class="t">SQLModel</span>-driven <span class="t">Alembic</span> migrations and a bulk backfill of historical transaction data.</li>
+          <li>Designed the client-facing API as stable, published contracts for the platform's <span class="k">first external integrator</span>: trigger investigations by alert source ID, retrieve results as analyst-ready markdown instead of internal keys, and bulk-override dispositions with full audit logging.</li>
+          <li>Converted a monolithic investigation app into <span class="k">6 independently deployable microservices</span> over <span class="t">GCP Pub/Sub</span>, replacing in-process calls with async messaging and dead-letter handling so each service scales independently.</li>
+          <li>Instrumented <span class="k">end-to-end distributed tracing</span> with <span class="t">OpenTelemetry</span>, carrying trace context through <span class="t">Pub/Sub</span> so a single investigation can be followed across every module and microservice it touches.</li>
+          <li>Moved usage and cost telemetry off synchronous warehouse writes onto the asynchronous message path.</li>
+          <li>Deployed a stateless search service exposing 7 internal endpoints to <span class="t">GKE</span> with <span class="t">Docker</span>, <span class="t">Jsonnet/Tanka</span> config and CI-driven rollout, isolating scraping and <span class="t">LLM</span> relevance filtering that used <span class="k">~30% of investigation worker capacity</span>.</li>
+          <li>Owned the <span class="t">LLM</span> and API cost analytics dashboard end to end: fixed the usage-logging decorators, wrote the aggregation API and queries, and shipped the <span class="t">React/TypeScript</span> UI; its spend data drove replacing <span class="t">GPT-5</span> with <span class="t">Kimi K2</span>, <span class="k">cutting LLM spend 30% (~$14K/month)</span> at equal performance.</li>
+          <li>Drove backward-compatible API evolution with <span class="k">zero breaking changes</span>: generated the <span class="t">OpenAPI</span> spec from typed <span class="t">Pydantic</span> models so the contract cannot drift from the implementation, with CI validation and automated publishing to the customer docs portal.</li>
+          <li>Led the <span class="t">MUI X DataGrid</span> v6 to v9 migration across 6 tables and 4 screens, keeping the investigation UI on patched releases and <span class="k">adding tree-data views</span> so analysts can explore hierarchical data more easily.</li>
+          </ul>
+          <ul class="tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>AlloyDB</li><li>BigQuery</li><li>GCP Pub/Sub</li><li>GKE</li><li>OpenTelemetry</li><li>Dagster</li><li>React</li><li>OpenAI</li></ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Sep 2024 – May 2025</p>
+        <div class="body">
+          <h3>Teaching Assistant <span class="at">at</span> New Jersey Institute of Technology <span class="where">· Newark, NJ</span></h3>
+          <p class="note">Graduate courses CS610 and CS683.</p>
+          <ul class="points">
+          <li>Supported CS610 (Operating Systems) and CS683 (Software Project Management), covering OS fundamentals, the software lifecycle and Agile methodologies.</li>
+          <li>Held office hours and one-on-one sessions helping students debug assignments and grasp systems concepts.</li>
+          <li>Graded assignments, quizzes and exams for both courses, consistently against the rubrics.</li>
+          </ul>
+          <ul class="tags" aria-label="Stack"><li>Operating Systems</li><li>Software Project Management</li><li>Agile</li></ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Dec 2020 – Jun 2023</p>
+        <div class="body">
+          <h3>Software Engineer <span class="at">at</span> Aubergine Solutions <span class="where">· Ahmedabad, India</span></h3>
+          <p class="note">Monitoring platform for 1,000+ solar plants.</p>
+          <ul class="points">
+          <li>Optimized a critical computational API with concurrent request batching, <span class="k">cutting server computation time by 60%</span> across 1,000+ solar plants.</li>
+          <li>Implemented ingestion and processing services with <span class="t">Node.js</span>, <span class="t">Express</span>, <span class="t">MongoDB</span> and <span class="t">Redis</span>, using <span class="t">RabbitMQ</span> for asynchronous messaging and cron jobs that normalized raw data from multiple servers every 5 minutes.</li>
+          <li>Designed aggregation pipelines, compound indexing and scheduled cron jobs to smooth time-series data, <span class="k">cutting graph jitter by 40%</span>.</li>
+          <li>Developed interactive <span class="t">Angular</span> dashboards with <span class="t">Highcharts</span> visualizations and <span class="t">Google Maps</span> geospatial views, <span class="k">driving a 25% increase in user engagement</span>.</li>
+          <li>Migrated the legacy <span class="t">Angular</span> application to the latest version, modernizing the front-end architecture.</li>
+          <li>Set up <span class="t">GitHub Actions</span> <span class="t">CI/CD</span> pipelines that auto-deploy to <span class="t">AWS EC2</span> on branch merges, <span class="k">automating 20+ deployments a day</span> across environments.</li>
+          <li>Automated <span class="t">MongoDB</span> backups to <span class="t">AWS S3</span> with <span class="t">Linux shell scripts</span>, keeping archives regular and secure.</li>
+          <li>Configured <span class="t">AWS CloudWatch</span> monitoring and alerts across <span class="t">EC2</span> instances for CPU, memory, disk and process health, <span class="k">cutting system downtime by 25%</span>.</li>
+          </ul>
+          <ul class="tags" aria-label="Stack"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>Angular</li><li>AWS</li></ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Jun 2019 – Dec 2020</p>
+        <div class="body">
+          <h3>Software Engineer <span class="at">at</span> Visarg Technologies <span class="where">· India</span></h3>
+          <p class="note">Expense management platform.</p>
+          <ul class="points">
+          <li>Built REST API endpoints for an <span class="k">expense management platform in Python and Django</span>, with a <span class="t">Flask</span> ingestion service running scheduled jobs that pull daily data from external systems.</li>
+          <li>Built receipt upload and storage with file-type and size validation, attaching documents to each expense claim.</li>
+          <li>Implemented approval and rejection flows with <span class="k">role-based access using OIDC SSO and JWT</span>, covered by automated <span class="t">pytest</span> tests.</li>
+          <li>Built filter-rich dashboards and vendor management screens in <span class="t">React and TypeScript</span> with server-side pagination and data virtualization.</li>
+          <li>Built <span class="k">monthly expense reports and CSV/Excel exports</span> with <span class="t">Pandas</span> for the finance team.</li>
+          <li>Processed and validated large ingestion and reporting datasets with <span class="t">Pandas</span> and <span class="t">NumPy</span>, and <span class="k">optimized the underlying queries</span> with composite indexes, query tuning and transactional upserts.</li>
+          </ul>
+          <ul class="tags" aria-label="Stack"><li>Python</li><li>Django</li><li>Flask</li><li>Pandas</li><li>NumPy</li><li>React</li><li>TypeScript</li></ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills" aria-label="Skills">
+      <h2>Skills</h2>
+      <dl>
+        <div class="srow"><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, PL/SQL, Bash, C/C++</dd></div>
+        <div class="srow"><dt>Backend</dt><dd>FastAPI, Django, Flask, SQLAlchemy, Pydantic, Pandas, NumPy, Node.js, Express, REST APIs, OpenAPI</dd></div>
+        <div class="srow"><dt>Frontend</dt><dd>React, Next.js, Redux, Angular, MUI, Tailwind, HTML, CSS, Highcharts</dd></div>
+        <div class="srow"><dt>Databases</dt><dd>PostgreSQL, AlloyDB, BigQuery, MS SQL Server, MongoDB, Redis, SQLite</dd></div>
+        <div class="srow"><dt>Cloud &amp; DevOps</dt><dd>GCP (GKE, Pub/Sub, Cloud Storage), AWS (EC2, S3, CloudWatch), Docker, Kubernetes, Jsonnet/Tanka, GitHub Actions, CI/CD, Dagster, RabbitMQ</dd></div>
+        <div class="srow"><dt>Testing &amp; Practices</dt><dd>pytest, Playwright, OpenTelemetry, Git, Linux, Agile/Scrum</dd></div>
+        <div class="srow"><dt>AI &amp; LLMs</dt><dd>OpenAI, AWS Bedrock, Prompt engineering, Structured outputs, Function calling, Evaluation loops, Exa AI</dd></div>
+      </dl>
+    </section>
+
+    <section id="education" aria-label="Education">
+      <h2>Education</h2>
+      <div class="erow"><div><p class="deg">Master of Science, Computer Science</p><p class="sch">New Jersey Institute of Technology, Newark, NJ</p></div><p class="sch">Sep 2023 – May 2025</p></div>
+      <div class="erow"><div><p class="deg">Bachelor of Technology, Information Technology</p><p class="sch">Dharmsinh Desai University, Nadiad, India</p></div><p class="sch">Jul 2017 – May 2021</p></div>
+    </section>
+
+    <footer>Prashil Tandel · Updated November 2026</footer>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById("copy-email");
+    var addr = "prashil2601@gmail.com";
+    btn.addEventListener("click", function () {
+      function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById("email"));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done("Selected");
+      }
+      try { navigator.clipboard.writeText(addr).then(function () { done("Copied"); }, fallback); } catch (e) { fallback(); }
+    });
+    var links = Array.prototype.slice.call(document.querySelectorAll("nav a"));
+    if (!("IntersectionObserver" in window)) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id ? "true" : "false"); });
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    document.querySelectorAll("main section").forEach(function (s) { obs.observe(s); });
+  })();
+</script>
 </body>
 </html>
