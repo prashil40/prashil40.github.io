@@ -46,14 +46,14 @@
   .role { font: 500 19px/1.4 var(--display); color: var(--bright); margin: 14px 0 0; opacity: 0.92; }
   .pitch { max-width: 34ch; color: var(--dim); margin: 16px 0 0; }
 
-  nav ol { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 2px; }
-  nav a {
+  aside nav ol { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 2px; }
+  aside nav a {
     display: inline-flex; align-items: center; gap: 14px; padding: 7px 0; text-decoration: none;
     font: 500 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
   }
-  nav a::before { content: ""; width: 28px; height: 1px; background: currentColor; transition: width .2s ease, background .2s ease; }
-  nav a:hover, nav a[aria-current="true"] { color: var(--bright); }
-  nav a:hover::before, nav a[aria-current="true"]::before { width: 60px; background: var(--brass); }
+  aside nav a::before { content: ""; width: 28px; height: 1px; background: currentColor; transition: width .2s ease, background .2s ease; }
+  aside nav a:hover, aside nav a[aria-current="true"] { color: var(--bright); }
+  aside nav a:hover::before, aside nav a[aria-current="true"]::before { width: 60px; background: var(--brass); }
 
   .contact { display: grid; gap: 10px; font-size: 15px; }
   .contact .label { font: 500 11px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin: 0 0 4px; }
@@ -72,6 +72,7 @@
   }
   .resume:hover { background: var(--bright); }
 
+  .mnav { display: none; }
   main { padding-block: 88px 96px; min-width: 0; }
   section { scroll-margin-top: 32px; }
   section + section { margin-top: 96px; }
@@ -85,10 +86,22 @@
   .ledger b { font: 500 26px/1 var(--display); color: var(--bright); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .ledger span { font-size: 13px; line-height: 1.45; color: var(--dim); }
 
-  .job { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 20px; padding: 22px 16px; margin: 0 -16px; border-radius: 8px; transition: background .2s ease; }
-  .job + .job { margin-top: 12px; }
-  .job:hover { background: var(--panel); }
-  .when { font: 400 12px/1.9 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+  .job { padding: 28px 0; border-top: 1px solid var(--line); }
+  .job:first-of-type { border-top: 0; padding-top: 0; }
+  .jhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
+  .when { font: 400 12px/1.9 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .more { margin-top: 6px; }
+  .more > summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 0;
+    font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass);
+  }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid currentColor; border-radius: 4px; font-size: 14px; }
+  .more[open] > summary::before { content: "–"; }
+  .more > summary:hover { color: var(--bright); }
+  .more .less, .more[open] .show { display: none; }
+  .more[open] .less { display: inline; }
+  .more .points { margin-top: 6px; }
   .job h3 { font: 500 19px/1.35 var(--display); color: var(--bright); margin: 0; text-wrap: balance; }
   .job h3 .at { color: var(--dim); font-weight: 400; }
   .job h3 .where { color: var(--dim); font: 400 14px var(--body); }
@@ -123,17 +136,24 @@
   @media (max-width: 960px) {
     .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
     aside { position: static; height: auto; max-height: none; padding-block: 56px 8px; gap: 28px; }
-    nav { display: none; }
+    aside nav { display: none; }
+    .mnav {
+      display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none;
+      position: sticky; top: 0; z-index: 5; margin: 24px -16px 0; padding: 14px 16px;
+      background: rgba(15, 20, 27, 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-block: 1px solid var(--line);
+    }
+    .mnav::-webkit-scrollbar { display: none; }
+    .mnav a { font: 500 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); text-decoration: none; white-space: nowrap; padding: 4px 0; }
+    .mnav a[aria-current="true"] { color: var(--bright); box-shadow: 0 2px 0 var(--brass); }
+    section { scroll-margin-top: 64px; }
     main { padding-block: 40px 64px; }
     h2 { display: block; }
     section + section { margin-top: 64px; }
     .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ledger li { padding-bottom: 18px; }
-    .job { margin: 0 -12px; padding: 22px 12px; }
   }
   @media (max-width: 560px) {
-    .job { grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 18px 0; }
-    .job:hover { background: transparent; }
     .srow { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   }
 </style>
@@ -167,6 +187,13 @@
     </div>
   </aside>
 
+  <nav class="mnav" aria-label="Sections">
+    <a href="#about" aria-current="true">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+  </nav>
+
   <main>
     <section id="about" aria-label="About">
       <h2>About</h2>
@@ -182,72 +209,87 @@
     <section id="experience" aria-label="Experience">
       <h2>Experience</h2>
       <article class="job">
-        <p class="when">Aug 2025 – Aug 2026</p>
-        <div class="body">
+        <div class="jhead">
           <h3>Software Engineer <span class="at">at</span> Axle Automation <span class="where">· New Jersey</span></h3>
-          <p class="note">Financial-crime investigation platform. Backend, platform and AI work.</p>
-          <ul class="points">
+          <p class="when">Aug 2025 – Aug 2026</p>
+        </div>
+        <p class="note">Financial-crime investigation platform. Backend, platform and AI work.</p>
+        <ul class="points">
           <li>Delivered <span class="k">Justin</span>, an AI enhanced-due-diligence agent in <span class="t">Python and FastAPI</span>, from schema to production, <span class="k">cutting onboarding time 90%</span>: an evidence pipeline across identity, beneficial ownership, adverse media and related parties, a graded flag system, and a policy engine producing auditable recommendations backed by an append-only decision history.</li>
           <li>Migrated a 500K+-row transaction datastore from <span class="t">BigQuery</span> to <span class="t">AlloyDB</span> with zero downtime, <span class="k">cutting data-fetch latency ~10x</span> via a repository abstraction, <span class="t">Dagster</span> ETL dual-writes and per-org cutover behind a feature toggle.</li>
+          <li>Owned the <span class="t">LLM</span> and API cost analytics dashboard end to end: fixed the usage-logging decorators, wrote the aggregation API and queries, and shipped the <span class="t">React/TypeScript</span> UI; its spend data drove replacing <span class="t">GPT-5</span> with <span class="t">Kimi K2</span>, <span class="k">cutting LLM spend 30% (~$14K/month)</span> at equal performance.</li>
+          <li>Converted a monolithic investigation app into <span class="k">6 independently deployable microservices</span> over <span class="t">GCP Pub/Sub</span>, replacing in-process calls with async messaging and dead-letter handling so each service scales independently.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="show">Show 7 more</span><span class="less">Show less</span></summary>
+          <ul class="points">
           <li>Backed the cutover with <span class="t">SQLModel</span>-driven <span class="t">Alembic</span> migrations and a bulk backfill of historical transaction data.</li>
           <li>Designed the client-facing API as stable, published contracts for the platform's <span class="k">first external integrator</span>: trigger investigations by alert source ID, retrieve results as analyst-ready markdown instead of internal keys, and bulk-override dispositions with full audit logging.</li>
-          <li>Converted a monolithic investigation app into <span class="k">6 independently deployable microservices</span> over <span class="t">GCP Pub/Sub</span>, replacing in-process calls with async messaging and dead-letter handling so each service scales independently.</li>
           <li>Instrumented <span class="k">end-to-end distributed tracing</span> with <span class="t">OpenTelemetry</span>, carrying trace context through <span class="t">Pub/Sub</span> so a single investigation can be followed across every module and microservice it touches.</li>
           <li>Moved usage and cost telemetry off synchronous warehouse writes onto the asynchronous message path.</li>
           <li>Deployed a stateless search service exposing 7 internal endpoints to <span class="t">GKE</span> with <span class="t">Docker</span>, <span class="t">Jsonnet/Tanka</span> config and CI-driven rollout, isolating scraping and <span class="t">LLM</span> relevance filtering that used <span class="k">~30% of investigation worker capacity</span>.</li>
-          <li>Owned the <span class="t">LLM</span> and API cost analytics dashboard end to end: fixed the usage-logging decorators, wrote the aggregation API and queries, and shipped the <span class="t">React/TypeScript</span> UI; its spend data drove replacing <span class="t">GPT-5</span> with <span class="t">Kimi K2</span>, <span class="k">cutting LLM spend 30% (~$14K/month)</span> at equal performance.</li>
           <li>Drove backward-compatible API evolution with <span class="k">zero breaking changes</span>: generated the <span class="t">OpenAPI</span> spec from typed <span class="t">Pydantic</span> models so the contract cannot drift from the implementation, with CI validation and automated publishing to the customer docs portal.</li>
           <li>Led the <span class="t">MUI X DataGrid</span> v6 to v9 migration across 6 tables and 4 screens, keeping the investigation UI on patched releases and <span class="k">adding tree-data views</span> so analysts can explore hierarchical data more easily.</li>
           </ul>
-          <ul class="tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>AlloyDB</li><li>BigQuery</li><li>GCP Pub/Sub</li><li>GKE</li><li>OpenTelemetry</li><li>Dagster</li><li>React</li><li>OpenAI</li></ul>
-        </div>
+        </details>
+        <ul class="tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>AlloyDB</li><li>BigQuery</li><li>GCP Pub/Sub</li><li>GKE</li><li>OpenTelemetry</li><li>Dagster</li><li>React</li><li>OpenAI</li></ul>
       </article>
       <article class="job">
-        <p class="when">Sep 2024 – May 2025</p>
-        <div class="body">
+        <div class="jhead">
           <h3>Teaching Assistant <span class="at">at</span> New Jersey Institute of Technology <span class="where">· Newark, NJ</span></h3>
-          <p class="note">Graduate courses CS610 and CS683.</p>
-          <ul class="points">
+          <p class="when">Sep 2024 – May 2025</p>
+        </div>
+        <p class="note">Graduate courses CS610 and CS683.</p>
+        <ul class="points">
           <li>Supported CS610 (Operating Systems) and CS683 (Software Project Management), covering OS fundamentals, the software lifecycle and Agile methodologies.</li>
           <li>Held office hours and one-on-one sessions helping students debug assignments and grasp systems concepts.</li>
           <li>Graded assignments, quizzes and exams for both courses, consistently against the rubrics.</li>
-          </ul>
-          <ul class="tags" aria-label="Stack"><li>Operating Systems</li><li>Software Project Management</li><li>Agile</li></ul>
-        </div>
+        </ul>
+        <ul class="tags" aria-label="Stack"><li>Operating Systems</li><li>Software Project Management</li><li>Agile</li></ul>
       </article>
       <article class="job">
-        <p class="when">Dec 2020 – Jun 2023</p>
-        <div class="body">
+        <div class="jhead">
           <h3>Software Engineer <span class="at">at</span> Aubergine Solutions <span class="where">· Ahmedabad, India</span></h3>
-          <p class="note">Monitoring platform for 1,000+ solar plants.</p>
-          <ul class="points">
+          <p class="when">Dec 2020 – Jun 2023</p>
+        </div>
+        <p class="note">Monitoring platform for 1,000+ solar plants.</p>
+        <ul class="points">
           <li>Optimized a critical computational API with concurrent request batching, <span class="k">cutting server computation time by 60%</span> across 1,000+ solar plants.</li>
+          <li>Developed interactive <span class="t">Angular</span> dashboards with <span class="t">Highcharts</span> visualizations and <span class="t">Google Maps</span> geospatial views, <span class="k">driving a 25% increase in user engagement</span>.</li>
+          <li>Configured <span class="t">AWS CloudWatch</span> monitoring and alerts across <span class="t">EC2</span> instances for CPU, memory, disk and process health, <span class="k">cutting system downtime by 25%</span>.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="show">Show 5 more</span><span class="less">Show less</span></summary>
+          <ul class="points">
           <li>Implemented ingestion and processing services with <span class="t">Node.js</span>, <span class="t">Express</span>, <span class="t">MongoDB</span> and <span class="t">Redis</span>, using <span class="t">RabbitMQ</span> for asynchronous messaging and cron jobs that normalized raw data from multiple servers every 5 minutes.</li>
           <li>Designed aggregation pipelines, compound indexing and scheduled cron jobs to smooth time-series data, <span class="k">cutting graph jitter by 40%</span>.</li>
-          <li>Developed interactive <span class="t">Angular</span> dashboards with <span class="t">Highcharts</span> visualizations and <span class="t">Google Maps</span> geospatial views, <span class="k">driving a 25% increase in user engagement</span>.</li>
           <li>Migrated the legacy <span class="t">Angular</span> application to the latest version, modernizing the front-end architecture.</li>
           <li>Set up <span class="t">GitHub Actions</span> <span class="t">CI/CD</span> pipelines that auto-deploy to <span class="t">AWS EC2</span> on branch merges, <span class="k">automating 20+ deployments a day</span> across environments.</li>
           <li>Automated <span class="t">MongoDB</span> backups to <span class="t">AWS S3</span> with <span class="t">Linux shell scripts</span>, keeping archives regular and secure.</li>
-          <li>Configured <span class="t">AWS CloudWatch</span> monitoring and alerts across <span class="t">EC2</span> instances for CPU, memory, disk and process health, <span class="k">cutting system downtime by 25%</span>.</li>
           </ul>
-          <ul class="tags" aria-label="Stack"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>Angular</li><li>AWS</li></ul>
-        </div>
+        </details>
+        <ul class="tags" aria-label="Stack"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>Angular</li><li>AWS</li></ul>
       </article>
       <article class="job">
-        <p class="when">Jun 2019 – Dec 2020</p>
-        <div class="body">
+        <div class="jhead">
           <h3>Software Engineer <span class="at">at</span> Visarg Technologies <span class="where">· India</span></h3>
-          <p class="note">Expense management platform.</p>
-          <ul class="points">
+          <p class="when">Jun 2019 – Dec 2020</p>
+        </div>
+        <p class="note">Expense management platform.</p>
+        <ul class="points">
           <li>Built REST API endpoints for an <span class="k">expense management platform in Python and Django</span>, with a <span class="t">Flask</span> ingestion service running scheduled jobs that pull daily data from external systems.</li>
-          <li>Built receipt upload and storage with file-type and size validation, attaching documents to each expense claim.</li>
           <li>Implemented approval and rejection flows with <span class="k">role-based access using OIDC SSO and JWT</span>, covered by automated <span class="t">pytest</span> tests.</li>
+          <li>Processed and validated large ingestion and reporting datasets with <span class="t">Pandas</span> and <span class="t">NumPy</span>, and <span class="k">optimized the underlying queries</span> with composite indexes, query tuning and transactional upserts.</li>
+        </ul>
+        <details class="more">
+          <summary><span class="show">Show 3 more</span><span class="less">Show less</span></summary>
+          <ul class="points">
+          <li>Built receipt upload and storage with file-type and size validation, attaching documents to each expense claim.</li>
           <li>Built filter-rich dashboards and vendor management screens in <span class="t">React and TypeScript</span> with server-side pagination and data virtualization.</li>
           <li>Built <span class="k">monthly expense reports and CSV/Excel exports</span> with <span class="t">Pandas</span> for the finance team.</li>
-          <li>Processed and validated large ingestion and reporting datasets with <span class="t">Pandas</span> and <span class="t">NumPy</span>, and <span class="k">optimized the underlying queries</span> with composite indexes, query tuning and transactional upserts.</li>
           </ul>
-          <ul class="tags" aria-label="Stack"><li>Python</li><li>Django</li><li>Flask</li><li>Pandas</li><li>NumPy</li><li>React</li><li>TypeScript</li></ul>
-        </div>
+        </details>
+        <ul class="tags" aria-label="Stack"><li>Python</li><li>Django</li><li>Flask</li><li>Pandas</li><li>NumPy</li><li>React</li><li>TypeScript</li></ul>
       </article>
     </section>
 
@@ -295,6 +337,10 @@
       });
     }, { rootMargin: "-35% 0px -60% 0px" });
     document.querySelectorAll("main section").forEach(function (s) { obs.observe(s); });
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 40) return;
+      links.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#about" ? "true" : "false"); });
+    }, { passive: true });
   })();
 </script>
 </body>
